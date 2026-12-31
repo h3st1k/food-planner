@@ -63,6 +63,53 @@ async function runViewport(name, viewport) {
     if (!(await page.locator('#budgetStat').innerText()).includes('6')) throw new Error('budget not persisted');
     if (!(await page.locator('#stockList').innerText()).includes('Молоко')) throw new Error('stock not persisted');
   });
+
+  await check(name + ' recipe search and custom recipe lifecycle', async () => {
+    await page.getByRole('button', { name: 'Рецепты', exact: true }).click();
+    await page.locator('#recipeSearch').fill('овсяная каша');
+    if (await page.locator('#recipeLibrary .recipe').count() < 1) throw new Error('recipe search returned no matches');
+    await page.locator('#recipeSearch').fill('');
+    await page.locator('#customName').fill('Тестовый рецепт QA');
+    await page.locator('#customType').selectOption({ label: 'Завтрак' });
+    await page.locator('#customIngredients').fill('');
+    await page.locator('#addRecipe').click();
+    if (!(await page.locator('#recipeLibrary').innerText()).includes('Тестовый рецепт QA')) throw new Error('custom recipe was not added');
+    const customCard = page.locator('#recipeLibrary .recipe').filter({ hasText: 'Тестовый рецепт QA' });
+    await customCard.getByRole('button', { name: 'Удалить' }).click();
+    if ((await page.locator('#recipeLibrary').innerText()).includes('Тестовый рецепт QA')) throw new Error('custom recipe was not deleted');
+  });
+  await check(name + ' copy, rename and delete plan', async () => {
+    await page.getByRole('button', { name: 'Рационы', exact: true }).click();
+    const before = await page.locator('#planBar button').count();
+    await page.locator('#copyPlan').click();
+    if (await page.locator('#planBar button').count() !== before + 1) throw new Error('copy plan did not create a plan');
+    page.once('dialog', dialog => dialog.accept('QA — переименованный'));
+    await page.locator('#renamePlan').click();
+    if (!(await page.locator('#planBar').innerText()).includes('QA — переименованный')) throw new Error('rename plan did not update its name');
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#deletePlan').click();
+    if (await page.locator('#planBar button').count() !== before) throw new Error('delete plan did not remove the active plan');
+  });
+  await check(name + ' shopping modes and stock deduction', async () => {
+    await page.getByRole('button', { name: 'Корзина', exact: true }).click();
+    const initial = await page.locator('#totalStat').innerText();
+    await page.locator('#purchaseMode').selectOption('mixed');
+    if (!(await page.locator('#comparison').innerText()).length) throw new Error('mixed-store comparison is empty');
+    await page.locator('#purchaseMode').selectOption('balanced');
+    if (!(await page.locator('#comparison').innerText()).length) throw new Error('balanced-store comparison is empty');
+    await page.locator('#purchaseMode').selectOption('single');
+    await page.locator('#selectedStore').selectOption('1');
+    if (!(await page.locator('#comparison').innerText()).includes('Магнит')) throw new Error('single-store selection did not update');
+    await page.getByRole('button', { name: 'Запасы', exact: true }).click();
+    await page.locator('#stockName').fill('Молоко');
+    await page.locator('#stockQty').fill('10000');
+    await page.locator('#stockUnit').selectOption('мл');
+    await page.locator('#addStock').click();
+    await page.getByRole('button', { name: 'Корзина', exact: true }).click();
+    const after = await page.locator('#totalStat').innerText();
+    const number = value => Number(value.replace(/[^0-9,.-]/g, '').replace(',', '.'));
+    if (!(number(after) < number(initial))) throw new Error('stock did not reduce the basket total: ' + initial + ' -> ' + after);
+  });
   await page.close();
 }
 try {
