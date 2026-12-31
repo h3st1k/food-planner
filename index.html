@@ -124,7 +124,14 @@ const recipes=[
 const slots=['Завтрак','Обед','Ужин'], days=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
 const $=id=>document.getElementById(id); const money=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
 const clone=x=>JSON.parse(JSON.stringify(x));
-function makePlan(name){return{id:'p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),name,meals:Array.from({length:7},(_,d)=>slots.map((t,j)=>recipes.filter(r=>r.type===t)[(d*2+j)%recipes.filter(r=>r.type===t).length].id))}}
+function makePlan(name){
+  const pools=Object.fromEntries([...new Set(slots)].map(type=>{
+    const pool=recipes.filter(r=>r.type===type);
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+    return[type,pool];
+  }));
+  return{id:'p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),name,meals:Array.from({length:7},(_,d)=>slots.map(type=>pools[type][d].id))};
+}
 const defaultState=()=>({version:5,budget:5000,people:2,mode:'single',selectedStore:0,plans:[makePlan('Рацион 1'),makePlan('Рацион 2'),makePlan('Рацион 3')],activePlanId:null,stocks:[],customRecipes:[]});
 function loadState(){try{const raw=localStorage.getItem('foodPlanner5');if(!raw)return defaultState();const s=JSON.parse(raw);if(!s||s.version!==5||!Array.isArray(s.plans)||!s.plans.length) return defaultState();s.plans=s.plans.filter(p=>p&&Array.isArray(p.meals)&&p.meals.length===7&&p.meals.every(d=>Array.isArray(d)&&d.length===3));if(!s.plans.length)return defaultState();s.stocks=Array.isArray(s.stocks)?s.stocks.filter(x=>x&&typeof x.name==='string'&&Number.isFinite(Number(x.qty))):[];s.customRecipes=Array.isArray(s.customRecipes)?s.customRecipes:[];s.activePlanId=s.plans.some(p=>p.id===s.activePlanId)?s.activePlanId:s.plans[0].id;s.budget=Math.max(0,Number(s.budget)||5000);s.people=Math.max(1,Math.min(20,Number(s.people)||2));s.mode=['single','mixed','balanced'].includes(s.mode)?s.mode:'single';s.selectedStore=Math.max(0,Math.min(stores.length-1,Number(s.selectedStore)||0));return s}catch(e){console.warn('Не удалось прочитать сохранённые данные',e);return defaultState()}}
 let state=loadState();if(!state.activePlanId)state.activePlanId=state.plans[0].id;
