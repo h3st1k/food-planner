@@ -73,7 +73,7 @@ async function runViewport(name, viewport) {
     await page.locator('#recipeSearch').fill('');
     await page.locator('#customName').fill('Тестовый рецепт QA');
     await page.locator('#customType').selectOption({ label: 'Завтрак' });
-    await page.locator('#customIngredients').fill('');
+    await page.locator('#customIngredients').fill('Молоко: 200 мл');
     await page.locator('#addRecipe').click();
     if (!(await page.locator('#recipeLibrary').innerText()).includes('Тестовый рецепт QA')) throw new Error('custom recipe was not added');
     const customCard = page.locator('#recipeLibrary .recipe').filter({ hasText: 'Тестовый рецепт QA' });
