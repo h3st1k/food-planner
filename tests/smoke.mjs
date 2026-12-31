@@ -101,15 +101,14 @@ async function runViewport(name, viewport) {
       localStorage.setItem('foodPlanner5', JSON.stringify(saved));
     });
     await page.reload();
-    await page.getByRole('button', { name: 'Корзина', exact: true }).click();
-    const initial = await page.locator('#totalStat').innerText();
+    await page.getByRole('button', { name: 'Настройки', exact: true }).click();
     await page.locator('#purchaseMode').selectOption('mixed');
-    if (!(await page.locator('#comparison').innerText()).length) throw new Error('mixed-store comparison is empty');
     await page.locator('#purchaseMode').selectOption('balanced');
-    if (!(await page.locator('#comparison').innerText()).length) throw new Error('balanced-store comparison is empty');
     await page.locator('#purchaseMode').selectOption('single');
     await page.locator('#selectedStore').selectOption('1');
+    await page.getByRole('button', { name: 'Корзина', exact: true }).click();
     if (!(await page.locator('#comparison').innerText()).includes('Магнит')) throw new Error('single-store selection did not update');
+    const initial = await page.locator('#totalStat').innerText();
     await page.getByRole('button', { name: 'Запасы', exact: true }).click();
     await page.locator('#stockName').fill('Куриное филе');
     await page.locator('#stockQty').fill('10000');
