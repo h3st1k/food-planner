@@ -25,6 +25,8 @@ async function runViewport(name, viewport) {
 
   await check(name + ' initial plans and 21 meals', async () => {
     if (await page.locator('#planBar button').count() !== 3) throw new Error('expected 3 plans');
+    const varied = await page.evaluate(() => { const plans = JSON.parse(localStorage.getItem('foodPlanner5')).plans; return new Set(plans.map(plan => JSON.stringify(plan.meals))).size; });
+    if (varied !== 3) throw new Error('initial plans should start with different menus');
     if (await page.locator('.meal').count() !== 21) throw new Error('expected 21 meal cards');
     if ((await page.locator('#recipeCount').innerText()).trim() !== '83 рецептов') throw new Error('expected 83 recipes');
   });
