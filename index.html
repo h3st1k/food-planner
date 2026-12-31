@@ -88,13 +88,50 @@ const recipes=[
 {id:'bean-cabbage-stew',name:'Рагу из фасоли и капусты',type:'Ужин',time:35,desc:'Постное бюджетное рагу',ing:{beans:160,cabbage:180,potato:150,carrot:60,onion:50}},
 {id:'potato-flatbread',name:'Картофельные лепёшки',type:'Ужин',time:30,desc:'Лепёшки на сковороде',ing:{potato:300,flour:100,eggs:1,oil:15}},
 {id:'chicken-rice-bake',name:'Запеканка с курицей и рисом',type:'Ужин',time:45,desc:'Запечённое блюдо на всю семью',ing:{chicken:220,rice:140,eggs:2,milk:100,carrot:60}},
-{id:'beet-beans',name:'Свёкла с фасолью',type:'Ужин',time:25,desc:'Тёплый салат-гарнир',ing:{beet:200,beans:140,garlic:5,oil:10}}
+{id:'beet-beans',name:'Свёкла с фасолью',type:'Ужин',time:25,desc:'Тёплый салат-гарнир',ing:{beet:200,beans:140,garlic:5,oil:10}},
+{id:'egg-tomato-toast',name:'Тосты с яйцом и томатом',type:'Завтрак',time:15,desc:'Хрустящий хлеб с яйцом и томатной пастой',ing:{eggs:2,tomato:20,oil:5}},
+{id:'cottage-oat-bowl',name:'Творог с овсянкой',type:'Завтрак',time:5,desc:'Сытная творожная миска с хлопьями',ing:{cottage:200,oats:60}},
+{id:'rice-milk-banana',name:'Рисовая каша с бананом',type:'Завтрак',time:30,desc:'Молочная каша с бананом',ing:{rice:100,milk:350,banana:100}},
+{id:'omelet-potato',name:'Омлет с картофелем',type:'Завтрак',time:25,desc:'Яйца с обжаренным картофелем',ing:{eggs:3,potato:180,onion:30,oil:8}},
+{id:'apple-yogurt-oats',name:'Йогурт с яблоком и овсянкой',type:'Завтрак',time:5,desc:'Быстрый завтрак без готовки',ing:{yogurt:200,apples:120,oats:40}},
+{id:'cabbage-egg-skillet',name:'Капуста с яйцом на сковороде',type:'Завтрак',time:20,desc:'Тёплый овощной завтрак',ing:{cabbage:150,eggs:2,oil:8}},
+{id:'banana-cottage',name:'Творог с бананом',type:'Завтрак',time:5,desc:'Нежный творог со свежим бананом',ing:{cottage:200,banana:120}},
+{id:'savory-oatmeal',name:'Овсянка с яйцом',type:'Завтрак',time:15,desc:'Несладкая каша с варёным яйцом',ing:{oats:100,milk:150,eggs:2}},
+{id:'potato-pancakes',name:'Картофельные драники',type:'Завтрак',time:30,desc:'Домашние драники с яйцом и мукой',ing:{potato:300,eggs:1,flour:40,oil:15}},
+{id:'cottage-rice-bake',name:'Творожно-рисовая запеканка',type:'Завтрак',time:40,desc:'Запеканка из риса и творога',ing:{cottage:180,rice:100,eggs:2,milk:80}},
+{id:'chicken-cabbage-soup2',name:'Суп с курицей и капустой',type:'Обед',time:45,desc:'Сытный суп из доступных овощей',ing:{chicken:180,cabbage:160,potato:180,carrot:60,onion:40}},
+{id:'bean-rice-bowl',name:'Рис с фасолью и овощами',type:'Обед',time:30,desc:'Бюджетная горячая миска',ing:{rice:140,beans:120,carrot:60,onion:40,tomato:25}},
+{id:'chicken-potato-stew2',name:'Тушёная курица с картофелем',type:'Обед',time:45,desc:'Домашнее рагу в одной кастрюле',ing:{chicken:220,potato:300,carrot:80,onion:50}},
+{id:'cabbage-rice-soup',name:'Овощной суп с рисом',type:'Обед',time:35,desc:'Лёгкий суп с капустой и рисом',ing:{cabbage:120,rice:70,potato:150,carrot:60,onion:40}},
+{id:'chicken-pasta-tomato',name:'Макароны с курицей в томате',type:'Обед',time:30,desc:'Курица и макароны в томатном соусе',ing:{chicken:180,pasta:160,tomato:30,onion:40}},
+{id:'beet-bean-soup',name:'Свекольный суп с фасолью',type:'Обед',time:40,desc:'Густой овощной суп с фасолью',ing:{beet:120,beans:100,potato:150,carrot:50,onion:40}},
+{id:'chicken-rice-cabbage',name:'Курица с рисом и капустой',type:'Обед',time:35,desc:'Сбалансированное горячее блюдо',ing:{chicken:180,rice:130,cabbage:120,carrot:50,onion:40}},
+{id:'potato-bean-bake',name:'Картофельная запеканка с фасолью',type:'Обед',time:45,desc:'Сытная запеканка без дорогих продуктов',ing:{potato:250,beans:120,tomato:25,onion:40}},
+{id:'chicken-buckwheat-soup',name:'Суп с курицей и гречкой',type:'Обед',time:40,desc:'Гречневый суп на курином бульоне',ing:{chicken:150,buckwheat:80,potato:150,carrot:60,onion:40}},
+{id:'cabbage-chicken-rice-rolls',name:'Ленивые голубцы с рисом',type:'Обед',time:40,desc:'Курица, рис и капуста в томатном соусе',ing:{chicken:180,rice:90,cabbage:160,tomato:25,onion:40}},
+{id:'chicken-beet-rice',name:'Курица со свёклой и рисом',type:'Ужин',time:35,desc:'Курица с овощным гарниром',ing:{chicken:180,beet:120,rice:120,garlic:4}},
+{id:'cabbage-egg-dinner',name:'Тушёная капуста с яйцом',type:'Ужин',time:25,desc:'Простой и недорогой ужин',ing:{cabbage:250,eggs:2,carrot:50,onion:40,oil:8}},
+{id:'chicken-bean-tomato',name:'Курица с фасолью в томате',type:'Ужин',time:35,desc:'Белковое горячее с овощным соусом',ing:{chicken:160,beans:120,tomato:30,onion:40}},
+{id:'potato-rice-casserole',name:'Картофельно-рисовая запеканка',type:'Ужин',time:45,desc:'Запеканка с яйцом и молоком',ing:{potato:180,rice:100,eggs:2,milk:80}},
+{id:'chicken-cabbage-pan',name:'Курица с капустой на сковороде',type:'Ужин',time:30,desc:'Быстрое тушёное блюдо',ing:{chicken:180,cabbage:200,carrot:50,onion:40}},
+{id:'bean-potato-stew',name:'Рагу из фасоли и картофеля',type:'Ужин',time:35,desc:'Сытное овощное рагу',ing:{beans:130,potato:220,carrot:60,onion:40,tomato:25}},
+{id:'rice-cabbage-egg',name:'Рис с капустой и яйцом',type:'Ужин',time:25,desc:'Простое горячее блюдо на каждый день',ing:{rice:120,cabbage:150,eggs:2,carrot:40,onion:30}},
+{id:'chicken-oat-cutlets',name:'Куриные котлеты с овсянкой',type:'Ужин',time:35,desc:'Домашние котлеты без хлеба',ing:{chicken:220,oats:50,eggs:1,onion:30,oil:10}},
+{id:'potato-cabbage-chicken',name:'Картофель с курицей и капустой',type:'Ужин',time:40,desc:'Полноценное блюдо в одной посуде',ing:{potato:180,chicken:160,cabbage:120,carrot:50}},
+{id:'rice-beet-bowl',name:'Рисовая миска со свёклой',type:'Ужин',time:25,desc:'Недорогой овощной ужин',ing:{rice:130,beet:160,beans:80,garlic:4,oil:8}}
 ];
 
 const slots=['Завтрак','Обед','Ужин'], days=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
 const $=id=>document.getElementById(id); const money=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
 const clone=x=>JSON.parse(JSON.stringify(x));
-function makePlan(name){return{id:'p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),name,meals:Array.from({length:7},(_,d)=>slots.map((t,j)=>recipes.filter(r=>r.type===t)[(d*2+j)%recipes.filter(r=>r.type===t).length].id))}}
+function makePlan(name){
+  const pools=Object.fromEntries([...new Set(slots)].map(type=>{
+    const pool=recipes.filter(r=>r.type===type);
+    for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+    return[type,pool];
+  }));
+  return{id:'p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7),name,meals:Array.from({length:7},(_,d)=>slots.map(type=>pools[type][d].id))};
+}
 const defaultState=()=>({version:5,budget:5000,people:2,mode:'single',selectedStore:0,plans:[makePlan('Рацион 1'),makePlan('Рацион 2'),makePlan('Рацион 3')],activePlanId:null,stocks:[],customRecipes:[]});
 function loadState(){try{const raw=localStorage.getItem('foodPlanner5');if(!raw)return defaultState();const s=JSON.parse(raw);if(!s||s.version!==5||!Array.isArray(s.plans)||!s.plans.length) return defaultState();s.plans=s.plans.filter(p=>p&&Array.isArray(p.meals)&&p.meals.length===7&&p.meals.every(d=>Array.isArray(d)&&d.length===3));if(!s.plans.length)return defaultState();s.stocks=Array.isArray(s.stocks)?s.stocks.filter(x=>x&&typeof x.name==='string'&&Number.isFinite(Number(x.qty))):[];s.customRecipes=Array.isArray(s.customRecipes)?s.customRecipes:[];s.activePlanId=s.plans.some(p=>p.id===s.activePlanId)?s.activePlanId:s.plans[0].id;s.budget=Math.max(0,Number(s.budget)||5000);s.people=Math.max(1,Math.min(20,Number(s.people)||2));s.mode=['single','mixed','balanced'].includes(s.mode)?s.mode:'single';s.selectedStore=Math.max(0,Math.min(stores.length-1,Number(s.selectedStore)||0));return s}catch(e){console.warn('Не удалось прочитать сохранённые данные',e);return defaultState()}}
 let state=loadState();if(!state.activePlanId)state.activePlanId=state.plans[0].id;
@@ -129,7 +166,22 @@ $('addRecipe').addEventListener('click',()=>{const name=$('customName').value.tr
 $('addStock').addEventListener('click',()=>{const name=$('stockName').value.trim(),qty=Number($('stockQty').value),unit=$('stockUnit').value,expiry=$('stockExpiry').value;if(!name||!Number.isFinite(qty)||qty<=0){alert('Укажите продукт и положительное количество.');return}state.stocks.push({name:name.slice(0,80),qty,unit,expiry});$('stockName').value='';$('stockQty').value='';$('stockExpiry').value='';save();render()});
 $('saveSettings').addEventListener('click',()=>{state.budget=Math.max(0,Number($('budgetInput').value)||0);state.people=Math.max(1,Math.min(20,Number($('peopleInput').value)||2));save();render();alert('Настройки сохранены.')});
 $('purchaseMode').addEventListener('change',e=>{state.mode=e.target.value;save();render()});stores.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s;$('selectedStore').append(o)});$('selectedStore').addEventListener('change',e=>{state.selectedStore=Number(e.target.value)||0;save();render()});$('resetBasket').addEventListener('click',()=>{state.mode='single';state.selectedStore=0;save();render()});
-$('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='food-planner-backup.json';a.click();URL.revokeObjectURL(url)});
-$('importData').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(parsed.version!==5||!Array.isArray(parsed.plans)||!parsed.plans.length)throw Error('Файл не похож на резервную копию Food Planner 5.0');state=parsed;normalisePlans();save();render();alert('Резервная копия восстановлена.')}catch(err){alert('Не удалось импортировать файл: '+err.message)}e.target.value=''});
+$('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='food-planner-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('importData').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const parsed=JSON.parse(await f.text());
+    const validPlans=Array.isArray(parsed?.plans)&&parsed.plans.length>0&&parsed.plans.every(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&Array.isArray(p.meals)&&p.meals.length===7&&p.meals.every(day=>Array.isArray(day)&&day.length===3&&day.every(id=>typeof id==='string')));
+    const validCustom=parsed?.customRecipes===undefined||(Array.isArray(parsed.customRecipes)&&parsed.customRecipes.every(r=>r&&typeof r.id==='string'&&typeof r.name==='string'&&slots.includes(r.type)&&r.ing&&typeof r.ing==='object'&&!Array.isArray(r.ing)));
+    const validStocks=parsed?.stocks===undefined||(Array.isArray(parsed.stocks)&&parsed.stocks.every(x=>x&&typeof x.name==='string'&&Number.isFinite(Number(x.qty))&&Number(x.qty)>=0&&typeof x.unit==='string'));
+    if(parsed?.version!==5||!validPlans||!validCustom||!validStocks)throw Error('Файл повреждён или не является резервной копией Food Planner 5.0');
+    const restored={...parsed,stocks:Array.isArray(parsed.stocks)?parsed.stocks:[],customRecipes:Array.isArray(parsed.customRecipes)?parsed.customRecipes:[]};
+    state=restored;
+    state.activePlanId=state.plans.some(p=>p.id===state.activePlanId)?state.activePlanId:state.plans[0].id;
+    normalisePlans();save();render();alert('Резервная копия восстановлена.');
+  }catch(err){alert('Не удалось импортировать файл: '+err.message)}
+  e.target.value='';
+});
 normalisePlans();save();render();
 </script></body></html>
