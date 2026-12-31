@@ -134,16 +134,23 @@ async function runViewport(name, viewport) {
     if (exported.version !== 5 || !Array.isArray(exported.plans)) throw new Error('exported backup structure is invalid');
     await page.locator('#budgetInput').fill('7777');
     await page.locator('#saveSettings').click();
-    page.once('dialog', dialog => dialog.accept());
+    const restoreDialogPromise = page.waitForEvent('dialog');
     await page.locator('#importFile').setInputFiles({ name: 'food-planner-backup.json', mimeType: 'application/json', buffer: Buffer.from(backup) });
+    const restoreDialog = await restoreDialogPromise;
+    if (!restoreDialog.message().includes('восстановлена')) throw new Error('valid backup was rejected: ' + restoreDialog.message());
+    await restoreDialog.accept();
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem('foodPlanner5') || '{}').budget === 6000);
     if (!(await page.locator('#budgetStat').innerText()).includes('6')) throw new Error('valid backup did not restore saved settings');
     const restored = await page.evaluate(() => localStorage.getItem('foodPlanner5'));
     if (!restored || JSON.parse(restored).budget !== 6000) throw new Error('restored state differs from backup');
   });
   await check(name + ' invalid backup leaves current data intact', async () => {
     const before = await page.evaluate(() => localStorage.getItem('foodPlanner5'));
-    page.once('dialog', dialog => dialog.accept());
+    const invalidDialogPromise = page.waitForEvent('dialog');
     await page.locator('#importFile').setInputFiles({ name: 'broken.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ version: 5, plans: [{ id: 'broken', name: 'broken', meals: [] }] })) });
+    const invalidDialog = await invalidDialogPromise;
+    if (!invalidDialog.message().includes('Не удалось импортировать')) throw new Error('invalid backup was not rejected');
+    await invalidDialog.accept();
     const after = await page.evaluate(() => localStorage.getItem('foodPlanner5'));
     if (after !== before) throw new Error('invalid backup changed existing data');
   });
