@@ -166,7 +166,22 @@ $('addRecipe').addEventListener('click',()=>{const name=$('customName').value.tr
 $('addStock').addEventListener('click',()=>{const name=$('stockName').value.trim(),qty=Number($('stockQty').value),unit=$('stockUnit').value,expiry=$('stockExpiry').value;if(!name||!Number.isFinite(qty)||qty<=0){alert('Укажите продукт и положительное количество.');return}state.stocks.push({name:name.slice(0,80),qty,unit,expiry});$('stockName').value='';$('stockQty').value='';$('stockExpiry').value='';save();render()});
 $('saveSettings').addEventListener('click',()=>{state.budget=Math.max(0,Number($('budgetInput').value)||0);state.people=Math.max(1,Math.min(20,Number($('peopleInput').value)||2));save();render();alert('Настройки сохранены.')});
 $('purchaseMode').addEventListener('change',e=>{state.mode=e.target.value;save();render()});stores.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s;$('selectedStore').append(o)});$('selectedStore').addEventListener('change',e=>{state.selectedStore=Number(e.target.value)||0;save();render()});$('resetBasket').addEventListener('click',()=>{state.mode='single';state.selectedStore=0;save();render()});
-$('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='food-planner-backup.json';a.click();URL.revokeObjectURL(url)});
-$('importData').addEventListener('click',()=>$('importFile').click());$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());if(parsed.version!==5||!Array.isArray(parsed.plans)||!parsed.plans.length)throw Error('Файл не похож на резервную копию Food Planner 5.0');state=parsed;normalisePlans();save();render();alert('Резервная копия восстановлена.')}catch(err){alert('Не удалось импортировать файл: '+err.message)}e.target.value=''});
+$('exportData').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='food-planner-backup.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000)});
+$('importData').addEventListener('click',()=>$('importFile').click());
+$('importFile').addEventListener('change',async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const parsed=JSON.parse(await f.text());
+    const validPlans=Array.isArray(parsed?.plans)&&parsed.plans.length>0&&parsed.plans.every(p=>p&&typeof p.id==='string'&&typeof p.name==='string'&&Array.isArray(p.meals)&&p.meals.length===7&&p.meals.every(day=>Array.isArray(day)&&day.length===3&&day.every(id=>typeof id==='string')));
+    const validCustom=parsed?.customRecipes===undefined||(Array.isArray(parsed.customRecipes)&&parsed.customRecipes.every(r=>r&&typeof r.id==='string'&&typeof r.name==='string'&&slots.includes(r.type)&&r.ing&&typeof r.ing==='object'&&!Array.isArray(r.ing)));
+    const validStocks=parsed?.stocks===undefined||(Array.isArray(parsed.stocks)&&parsed.stocks.every(x=>x&&typeof x.name==='string'&&Number.isFinite(Number(x.qty))&&Number(x.qty)>=0&&typeof x.unit==='string'));
+    if(parsed?.version!==5||!validPlans||!validCustom||!validStocks)throw Error('Файл повреждён или не является резервной копией Food Planner 5.0');
+    const restored={...parsed,stocks:Array.isArray(parsed.stocks)?parsed.stocks:[],customRecipes:Array.isArray(parsed.customRecipes)?parsed.customRecipes:[]};
+    state=restored;
+    state.activePlanId=state.plans.some(p=>p.id===state.activePlanId)?state.activePlanId:state.plans[0].id;
+    normalisePlans();save();render();alert('Резервная копия восстановлена.');
+  }catch(err){alert('Не удалось импортировать файл: '+err.message)}
+  e.target.value='';
+});
 normalisePlans();save();render();
 </script></body></html>
