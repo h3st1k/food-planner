@@ -119,6 +119,34 @@ async function runViewport(name, viewport) {
     const number = value => Number(value.replace(/[^0-9,.-]/g, '').replace(',', '.'));
     if (!(number(after) < number(initial))) throw new Error('stock did not reduce the basket total: ' + initial + ' -> ' + after);
   });
+
+  await check(name + ' backup export and restore', async () => {
+    await page.getByRole('button', { name: 'Настройки', exact: true }).click();
+    const backup = await page.evaluate(() => localStorage.getItem('foodPlanner5'));
+    const downloadPromise = page.waitForEvent('download');
+    await page.locator('#exportData').click();
+    const download = await downloadPromise;
+    if (download.suggestedFilename() !== 'food-planner-backup.json') throw new Error('unexpected backup filename');
+    const stream = await download.createReadStream();
+    const chunks = [];
+    for await (const chunk of stream) chunks.push(chunk);
+    const exported = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+    if (exported.version !== 5 || !Array.isArray(exported.plans)) throw new Error('exported backup structure is invalid');
+    await page.locator('#budgetInput').fill('7777');
+    await page.locator('#saveSettings').click();
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#importFile').setInputFiles({ name: 'food-planner-backup.json', mimeType: 'application/json', buffer: Buffer.from(backup) });
+    if (!(await page.locator('#budgetStat').innerText()).includes('6')) throw new Error('valid backup did not restore saved settings');
+    const restored = await page.evaluate(() => localStorage.getItem('foodPlanner5'));
+    if (!restored || JSON.parse(restored).budget !== 6000) throw new Error('restored state differs from backup');
+  });
+  await check(name + ' invalid backup leaves current data intact', async () => {
+    const before = await page.evaluate(() => localStorage.getItem('foodPlanner5'));
+    page.once('dialog', dialog => dialog.accept());
+    await page.locator('#importFile').setInputFiles({ name: 'broken.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ version: 5, plans: [{ id: 'broken', name: 'broken', meals: [] }] })) });
+    const after = await page.evaluate(() => localStorage.getItem('foodPlanner5'));
+    if (after !== before) throw new Error('invalid backup changed existing data');
+  });
   await page.close();
 }
 try {
