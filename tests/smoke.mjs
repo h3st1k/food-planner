@@ -91,6 +91,14 @@ async function runViewport(name, viewport) {
     if (await page.locator('#planBar button').count() !== before) throw new Error('delete plan did not remove the active plan');
   });
   await check(name + ' shopping modes and stock deduction', async () => {
+    await page.evaluate(() => {
+      const saved = JSON.parse(localStorage.getItem('foodPlanner5'));
+      const active = saved.plans.find(plan => plan.id === saved.activePlanId);
+      active.meals[0][1] = 'chicken-buck';
+      saved.stocks = saved.stocks.filter(stock => stock.name !== 'Куриное филе');
+      localStorage.setItem('foodPlanner5', JSON.stringify(saved));
+    });
+    await page.reload();
     await page.getByRole('button', { name: 'Корзина', exact: true }).click();
     const initial = await page.locator('#totalStat').innerText();
     await page.locator('#purchaseMode').selectOption('mixed');
@@ -101,9 +109,9 @@ async function runViewport(name, viewport) {
     await page.locator('#selectedStore').selectOption('1');
     if (!(await page.locator('#comparison').innerText()).includes('Магнит')) throw new Error('single-store selection did not update');
     await page.getByRole('button', { name: 'Запасы', exact: true }).click();
-    await page.locator('#stockName').fill('Молоко');
+    await page.locator('#stockName').fill('Куриное филе');
     await page.locator('#stockQty').fill('10000');
-    await page.locator('#stockUnit').selectOption('мл');
+    await page.locator('#stockUnit').selectOption('г');
     await page.locator('#addStock').click();
     await page.getByRole('button', { name: 'Корзина', exact: true }).click();
     const after = await page.locator('#totalStat').innerText();
