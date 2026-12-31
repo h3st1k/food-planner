@@ -1,6 +1,8 @@
 name: Browser QA
 
 on:
+  push:
+    branches: [feature/expand-recipe-library]
   pull_request:
     branches: [main]
   workflow_dispatch:
